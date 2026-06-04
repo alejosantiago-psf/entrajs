@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Calculadora de Gastos Personales</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <h1>Calculadora de Gastos Personales</h1>
+    <p class="subtitle">Controla tu saldo mensual de forma simple</p>
+  </header>
+
+  <main class="container">
+    <section class="form-section">
+      <h2>Entradas</h2>
+      <div class="row">
+        <label>Saldo inicial
+          <input type="text" id="initialBalance" inputmode="decimal" placeholder="0,00" />
+        </label>
+        <label>Ingresos mensuales
+          <input type="text" id="monthlyIncome" inputmode="decimal" placeholder="0,00" />
+        </label>
+      </div>
+
+      <h2>Gastos</h2>
+      <div class="grid">
+        <label>Alquiler
+          <input type="text" class="expense" data-category="Alquiler" inputmode="decimal" placeholder="0,00" />
+        </label>
+        <label>Servicios
+          <input type="text" class="expense" data-category="Servicios" inputmode="decimal" placeholder="0,00" />
+        </label>
+        <label>Tarjetas
+          <input type="text" class="expense" data-category="Tarjetas" inputmode="decimal" placeholder="0,00" />
+        </label>
+        <label>Supermercado
+          <input type="text" class="expense" data-category="Supermercado" inputmode="decimal" placeholder="0,00" />
+        </label>
+        <label>Salidas
+          <input type="text" class="expense" data-category="Salidas" inputmode="decimal" placeholder="0,00" />
+        </label>
+        <label>Otros gastos
+          <input type="text" class="expense" data-category="Otros gastos" inputmode="decimal" placeholder="0,00" />
+        </label>
+      </div>
+
+      <div class="actions">
+        <button id="calculateBtn" type="button" class="btn primary">Calcular</button>
+        <button id="resetBtn" type="button" class="btn secondary">Limpiar</button>
+      </div>
+    </section>
+
+    <section class="results-section" aria-live="polite">
+      <h2>Resultados</h2>
+      <div class="summary">
+        <div class="card">
+          <h3>Total disponible</h3>
+          <p id="totalAvailable">--</p>
+        </div>
+        <div class="card">
+          <h3>Total gastos</h3>
+          <p id="totalExpenses">--</p>
+        </div>
+        <div class="card">
+          <h3>Saldo final</h3>
+          <p id="finalBalance">--</p>
+        </div>
+      </div>
+
+      <h3>Desglose por categoría</h3>
+      <ul id="breakdown" class="breakdown"></ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Calculadora simple — Diseñado para uso personal</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
